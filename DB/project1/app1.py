@@ -18,7 +18,10 @@ Base.metadata.create_all(engine)
 Session = sessionmaker(bind=engine)
 session = Session()
 
-
+#person1 = Person(firstname="John", lastname="Doe", age=30)
+#person2 = Person(firstname="Jane", lastname="Smith", age=25)
+#session.add_all([person1, person2])
+#session.commit()
 
 #Read Data from Database
 #export = session.query(Person).all()
