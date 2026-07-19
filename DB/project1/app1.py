@@ -13,3 +13,18 @@ class Person(Base):
     age = Column(Integer)
 
 Base.metadata.create_all(engine)
+
+# Insert Data To Database
+Session = sessionmaker(bind=engine)
+session = Session()
+
+
+
+#Read Data from Database
+#export = session.query(Person).all()
+#export=session.query(Person).filter(Person.age == 25).all()
+#export= session.query(Person).filter(Person.lastname.like('Smi%')).all()
+export = session.query(Person).order_by(Person.age.asc()).all()
+
+for item in export:
+    print(item.firstname,item.lastname,item.age)
